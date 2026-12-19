@@ -1,0 +1,179 @@
+@use "../../styles/variables" as *;
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(23, 23, 23, 0.3);
+  backdrop-filter: blur(2px);
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+}
+
+.window {
+  width: min(920px, 100%);
+  max-height: min(88vh, 900px);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  background: $color-white;
+  border: 1.5px solid $color-ink;
+  box-shadow:
+    10px 14px 0 rgba(224, 68, 54, 0.16),
+    0 28px 60px rgba(23, 23, 23, 0.18);
+  transform: rotate(-0.4deg);
+}
+
+.titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem clamp(1.25rem, 4vw, 2.5rem);
+  border-bottom: 1.5px solid $color-ink;
+  background: color-mix(in srgb, $color-red 8%, $color-paper);
+}
+
+.titleGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.close {
+  width: 2rem;
+  height: 2rem;
+  border: 1.5px solid $color-ink;
+  background: $color-white;
+  font-size: 0.95rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+
+  &:hover,
+  &:focus-visible {
+    background: $color-red;
+    color: $color-white;
+  }
+}
+
+.scroll {
+  overflow: auto;
+  padding: clamp(1.5rem, 4vw, 2.5rem) clamp(1.5rem, 5vw, 3rem) clamp(2rem, 5vw, 3rem);
+}
+
+.hero {
+  display: grid;
+  gap: 0.55rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1.5px solid color-mix(in srgb, $color-ink 20%, transparent);
+}
+
+.title {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+}
+
+.role {
+  font-family: $font-mono;
+  font-size: 0.8rem;
+}
+
+.summary {
+  color: $color-muted;
+  max-width: 52ch;
+}
+
+.heroImg {
+  width: 100%;
+  margin-top: 0.35rem;
+  border: 1.5px solid $color-ink;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: $color-paper;
+}
+
+.body {
+  display: grid;
+  gap: 2rem;
+
+  h3 {
+    font-size: 1.15rem;
+    margin-bottom: 0.45rem;
+  }
+
+  p,
+  li {
+    color: color-mix(in srgb, $color-ink 90%, white);
+    max-width: 62ch;
+  }
+
+  ul {
+    padding-left: 1.1rem;
+    display: grid;
+    gap: 0.35rem;
+  }
+}
+
+.tech {
+  list-style: none !important;
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0 !important;
+
+  li {
+    font-family: $font-mono;
+    font-size: 0.7rem;
+    border: 1px solid $color-ink;
+    padding: 0.2rem 0.45rem;
+    background: $color-paper;
+  }
+}
+
+.gallery {
+  display: grid;
+  gap: 0.85rem;
+
+  figure {
+    border: 1.5px solid $color-ink;
+    padding: 0.5rem;
+    background: $color-white;
+  }
+
+  img {
+    width: 100%;
+    object-fit: cover;
+  }
+
+  figcaption {
+    margin-top: 0.4rem;
+    font-size: 0.82rem;
+    color: $color-muted;
+  }
+}
+
+.links {
+  list-style: none !important;
+  padding: 0 !important;
+
+  a {
+    color: $color-blue;
+    font-family: $font-display;
+    font-size: 1.05rem;
+  }
+}
+
+@media (max-width: 700px) {
+  .backdrop {
+    padding: 0.65rem;
+    align-items: end;
+  }
+
+  .window {
+    max-height: 92vh;
+    transform: none;
+  }
+}

@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Physical media asset sizing mockups</title>
+    <style>
+      :root {
+        --ink: #171717;
+        --muted: #5c5c5c;
+        --paper: #f4f4f1;
+        --red: #e04436;
+        --blue: #4267c7;
+        --green: #65a34c;
+        --safe: color-mix(in srgb, #4267c7 18%, transparent);
+        --cut: color-mix(in srgb, #e04436 45%, transparent);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: "IBM Plex Sans", Helvetica, Arial, sans-serif;
+        color: var(--ink);
+        background: #fff;
+        padding: 2rem clamp(1rem, 3vw, 2.5rem) 4rem;
+      }
+      h1 {
+        font-family: Georgia, "Iowan Old Style", serif;
+        font-weight: 500;
+        font-size: clamp(1.8rem, 3vw, 2.4rem);
+        letter-spacing: -0.02em;
+        margin: 0 0 0.35rem;
+      }
+      .lede {
+        color: var(--muted);
+        max-width: 52ch;
+        margin: 0 0 1.75rem;
+        line-height: 1.45;
+      }
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem 1.25rem;
+        margin-bottom: 2rem;
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      .legend span {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+      }
+      .swatch {
+        width: 1rem;
+        height: 1rem;
+        border: 1.5px solid var(--ink);
+      }
+      .swatch.display {
+        background: #fff;
+      }
+      .swatch.safe {
+        background: var(--safe);
+      }
+      .swatch.cut {
+        border-style: dashed;
+        background: transparent;
+      }
+      section {
+        margin-bottom: 2.75rem;
+      }
+      h2 {
+        font-family: Georgia, serif;
+        font-weight: 500;
+        font-size: 1.25rem;
+        margin: 0 0 0.35rem;
+      }
+      .meta {
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin: 0 0 1rem;
+      }
+      .stage {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5rem 2rem;
+        align-items: flex-end;
+        padding: 1.25rem;
+        border: 1.5px solid var(--ink);
+        background: var(--paper);
+      }
+      .card {
+        display: grid;
+        gap: 0.45rem;
+        justify-items: start;
+      }
+      .label {
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 0.68rem;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .frame {
+        position: relative;
+        border: 1.5px solid var(--ink);
+        background: #fff;
+      }
+      .safe {
+        position: absolute;
+        inset: 0;
+        border: 1.5px dashed var(--blue);
+        background: var(--safe);
+        pointer-events: none;
+      }
+      .dims {
+        position: absolute;
+        right: 0.35rem;
+        bottom: 0.3rem;
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 0.62rem;
+        letter-spacing: 0.04em;
+        background: #fff;
+        border: 1px solid var(--ink);
+        padding: 0.1rem 0.3rem;
+      }
+      .note {
+        font-size: 0.82rem;
+        color: var(--muted);
+        max-width: 28ch;
+        line-height: 1.35;
+      }
+
+      /* Exact site display sizes (1rem = 16px) */
+      .cassette {
+        width: 152px;
+        height: 96px;
+      }
+      .cassette .safe {
+        inset: 18px 14px 28px 14px;
+      }
+      .cartridge {
+        width: 112px;
+        height: 136px;
+      }
+      .cartridge .safe {
+        inset: 28px 10px 22px 10px;
+      }
+      .ticket {
+        width: 148px;
+        height: 78px;
+      }
+      .ticket .safe {
+        inset: 10px 14px 12px 14px;
+      }
+      .vinyl {
+        width: 116px;
+        height: 116px;
+        border-radius: 50%;
+      }
+      .vinyl .safe {
+        inset: 32%;
+        border-radius: 50%;
+      }
+      .about-polaroid {
+        width: 116px;
+        height: auto;
+        padding: 6px 6px 11px;
+      }
+      .about-polaroid .photo {
+        aspect-ratio: 1;
+        border: 1.5px solid var(--ink);
+        background: var(--safe);
+      }
+      .sticky {
+        width: 160px;
+        height: 110px;
+        background: #fff8c8;
+        border: 1.5px solid var(--ink);
+      }
+      .sticky .safe {
+        inset: 12px;
+        background: transparent;
+      }
+
+      .cd-shell {
+        width: 260px;
+        height: 320px;
+        display: grid;
+        grid-template-columns: 32px 1fr;
+      }
+      .cd-shell .spine {
+        background: var(--blue);
+        border-right: 1.5px solid var(--ink);
+      }
+      .cd-shell .cover-well {
+        position: relative;
+        border-bottom: 1.5px solid var(--ink);
+        aspect-ratio: 1;
+        background: var(--safe);
+      }
+      .cd-shell .meta {
+        height: auto;
+        padding: 0.5rem;
+        color: var(--muted);
+        text-transform: none;
+        letter-spacing: 0;
+        font-family: inherit;
+        font-size: 0.75rem;
+      }
+
+      .trading-frame {
+        width: 230px;
+        padding: 10px;
+        border-radius: 14px;
+      }
+      .trading-frame .art {
+        aspect-ratio: 1;
+        border: 1.5px solid var(--ink);
+        border-radius: 9px;
+        background: var(--safe);
+      }
+
+      .game-shell {
+        width: 260px;
+        display: grid;
+        grid-template-rows: 36px auto auto;
+      }
+      .game-shell .banner {
+        background: var(--green);
+        border-bottom: 1.5px solid var(--ink);
+      }
+      .game-shell .cover {
+        aspect-ratio: 16 / 10;
+        background: var(--safe);
+        border-bottom: 1.5px solid var(--ink);
+      }
+      .game-shell .info {
+        min-height: 88px;
+        padding: 0.5rem;
+        font-size: 0.75rem;
+        color: var(--muted);
+      }
+
+      .polaroid-frame {
+        width: 230px;
+        padding: 11px 11px 16px;
+      }
+      .polaroid-frame .photo {
+        aspect-ratio: 1;
+        border: 1.5px solid var(--ink);
+        background: var(--safe);
+      }
+
+      .washi {
+        width: 180px;
+        height: 36px;
+        background: color-mix(in srgb, var(--red) 14%, #fff);
+        border: 1.5px dashed var(--cut);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.88rem;
+      }
+      th,
+      td {
+        border: 1px solid color-mix(in srgb, var(--ink) 25%, transparent);
+        padding: 0.55rem 0.65rem;
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 0.68rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        background: var(--paper);
+      }
+      code {
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 0.8em;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Physical media asset sizing</h1>
+    <p class="lede">
+      Original sizing sketches (1rem = 16px). Blue dashed areas are safe
+      content wells (project art / labels). Export at <strong>2×</strong> the
+      display size as PNG with transparency unless noted.
+    </p>
+
+    <p class="lede">
+      <strong>Already integrated:</strong> <code>cd.png</code>, <code>ds.png</code>,
+      <code>gba.png</code>, <code>cartridge.png</code>, and <code>cassette.png</code>.
+      Those overlays keep their original proportions; the matching sketches below
+      are historical references. All Selected Work and Archive projects now use
+      those supplied overlays; project trading-card and Polaroid sketches are
+      superseded. The supplied photostrip and Polaroid frames are integrated into Art &amp; Design
+      and stored in <code>src/assets/images/overlays/</code>.
+      The About photo is still missing. Other decorative frames,
+      tape, notes, and doodles are optional custom replacements. See
+      <code>ASSETS.md</code> in the project for the full checklist and placements.
+    </p>
+
+    <div class="legend">
+      <span><i class="swatch display"></i> Full asset bounds</span>
+      <span><i class="swatch safe"></i> Safe / replaceable well</span>
+      <span><i class="swatch cut"></i> Transparent cutout edge</span>
+    </div>
+
+    <section>
+      <h2>Priority 1 — Intro + About collage</h2>
+      <p class="meta">Original decorative-object sketches · cassette and cartridges supplied</p>
+      <div class="stage">
+        <div class="card">
+          <span class="label">cassette.png</span>
+          <div class="frame cassette">
+            <div class="safe"></div>
+            <span class="dims">152×96</span>
+          </div>
+          <p class="note">Export <code>304×192</code>. Label well center.</p>
+        </div>
+        <div class="card">
+          <span class="label">cartridge.png</span>
+          <div class="frame cartridge">
+            <div class="safe"></div>
+            <span class="dims">112×136</span>
+          </div>
+          <p class="note">Export <code>224×272</code>. Blank label strip.</p>
+        </div>
+        <div class="card">
+          <span class="label">admit-ticket.png</span>
+          <div class="frame ticket">
+            <div class="safe"></div>
+            <span class="dims">148×78</span>
+          </div>
+          <p class="note">Export <code>296×156</code>. Text can stay in art or empty for CSS.</p>
+        </div>
+        <div class="card">
+          <span class="label">vinyl.png</span>
+          <div class="frame vinyl">
+            <div class="safe"></div>
+            <span class="dims">116×116</span>
+          </div>
+          <p class="note">Export <code>232×232</code>. Round crop or transparent circle.</p>
+        </div>
+        <div class="card">
+          <span class="label">about-polaroid-photo.png</span>
+          <div class="frame about-polaroid">
+            <div class="photo"></div>
+          </div>
+          <p class="note">Photo well ~<code>104×104</code> display → export <code>208×208</code> square.</p>
+        </div>
+        <div class="card">
+          <span class="label">sticky-note.png</span>
+          <div class="frame sticky">
+            <div class="safe"></div>
+            <span class="dims">160×110</span>
+          </div>
+          <p class="note">Export <code>320×220</code>. Leave center blank for CSS text.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Priority 2 — Collectible shells</h2>
+      <p class="meta">Containers around existing project screenshots</p>
+      <div class="stage">
+        <div class="card">
+          <span class="label">cd-case-shell.png</span>
+          <div class="frame cd-shell">
+            <div class="spine"></div>
+            <div>
+              <div class="cover-well">
+                <span class="dims">cover ~228²</span>
+              </div>
+              <div class="meta">title / tags zone (CSS)</div>
+            </div>
+          </div>
+          <p class="note">
+            Full shell <code>260×320</code> display → export <code>520×640</code>.
+            Transparent hole over cover well so screenshots show through.
+          </p>
+        </div>
+        <div class="card">
+          <span class="label">trading-card-frame.png</span>
+          <div class="frame trading-frame">
+            <div style="height: 18px; margin-bottom: 8px; background: #eee; border: 1px dashed var(--blue)"></div>
+            <div class="art"></div>
+            <div style="height: 48px; margin-top: 8px; background: #eee; border: 1px dashed var(--blue)"></div>
+          </div>
+          <p class="note">
+            Outer <code>230</code> wide → export <code>460</code> wide. Art well square;
+            transparent center for screenshot.
+          </p>
+        </div>
+        <div class="card">
+          <span class="label">game-case-shell.png</span>
+          <div class="frame game-shell">
+            <div class="banner"></div>
+            <div class="cover"></div>
+            <div class="info">info / tags (CSS)</div>
+          </div>
+          <p class="note">
+            Width <code>260</code> → export <code>520</code> wide. Cover well ~16:10 transparent.
+          </p>
+        </div>
+        <div class="card">
+          <span class="label">polaroid-frame.png</span>
+          <div class="frame polaroid-frame">
+            <div class="photo"></div>
+            <div style="height: 52px; margin-top: 10px; border: 1px dashed var(--blue)"></div>
+          </div>
+          <p class="note">
+            Outer <code>230</code> wide → export <code>460</code> wide. Square transparent photo well;
+            caption can stay CSS.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Priority 3 — details</h2>
+      <p class="meta">Tape + optional handwriting</p>
+      <div class="stage">
+        <div class="card">
+          <span class="label">washi-01.png … washi-03.png</span>
+          <div class="frame washi"></div>
+          <p class="note">Export ~<code>360×72</code>. Slightly irregular edges.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Export checklist</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Filename</th>
+            <th>Display</th>
+            <th>Export @2×</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>cassette.png</code></td>
+            <td>152×96</td>
+            <td>304×192</td>
+            <td>Top-down; blank label</td>
+          </tr>
+          <tr>
+            <td><code>cartridge.png</code></td>
+            <td>112×136</td>
+            <td>224×272</td>
+            <td>Blank label strip</td>
+          </tr>
+          <tr>
+            <td><code>admit-ticket.png</code></td>
+            <td>148×78</td>
+            <td>296×156</td>
+            <td>Perforations OK</td>
+          </tr>
+          <tr>
+            <td><code>vinyl.png</code></td>
+            <td>116×116</td>
+            <td>232×232</td>
+            <td>Circular alpha</td>
+          </tr>
+          <tr>
+            <td><code>about-polaroid-photo.png</code></td>
+            <td>~104×104</td>
+            <td>208×208</td>
+            <td>Square photo only</td>
+          </tr>
+          <tr>
+            <td><code>sticky-note.png</code></td>
+            <td>160×110</td>
+            <td>320×220</td>
+            <td>Blank writing area</td>
+          </tr>
+          <tr>
+            <td><code>cd-case-shell.png</code></td>
+            <td>260×320</td>
+            <td>520×640</td>
+            <td>Transparent cover well</td>
+          </tr>
+          <tr>
+            <td><code>trading-card-frame.png</code></td>
+            <td>230×~300</td>
+            <td>460×~600</td>
+            <td>Transparent art well</td>
+          </tr>
+          <tr>
+            <td><code>game-case-shell.png</code></td>
+            <td>260×~340</td>
+            <td>520×~680</td>
+            <td>Transparent 16:10 cover</td>
+          </tr>
+          <tr>
+            <td><code>polaroid-frame.png</code></td>
+            <td>230×~300</td>
+            <td>460×~600</td>
+            <td>Transparent square well</td>
+          </tr>
+          <tr>
+            <td><code>washi-*.png</code></td>
+            <td>~180×36</td>
+            <td>~360×72</td>
+            <td>2–3 variants</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </body>
+</html>

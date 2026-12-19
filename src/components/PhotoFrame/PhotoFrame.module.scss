@@ -1,0 +1,67 @@
+@use "../../styles/variables" as *;
+
+.frame {
+  display: block;
+  position: relative;
+  width: 100%;
+  isolation: isolate;
+  filter: drop-shadow(2px 5px 5px rgba(23, 23, 23, 0.14));
+}
+
+.shell {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+.photo {
+  position: absolute;
+  overflow: hidden;
+  background: $color-paper;
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+}
+
+// Native PNG cutouts; a small bleed keeps seams under the frame.
+.polaroid .photo {
+  inset: 4.8% 5.7% 20.9%;
+}
+
+.photostrip .photo {
+  left: 4.6%;
+  right: 4.6%;
+}
+
+.photostrip > .shell {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--strip-image-height);
+}
+
+.photostrip {
+  overflow: hidden;
+}
+
+.footer {
+  position: absolute;
+  z-index: 2;
+  inset: auto 0 0;
+  height: var(--strip-footer-height);
+  overflow: hidden;
+
+  img {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: auto;
+  }
+}

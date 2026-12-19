@@ -1,0 +1,152 @@
+@use "../../styles/variables" as *;
+@use "../../styles/sections" as *;
+
+.intro {
+  --accent-red: #{$color-red};
+  --accent-blue: #{$color-blue};
+  --accent-green: #{$color-green};
+  flex: 0 0 auto;
+  width: 100vw;
+  min-width: 0;
+  min-height: 100%;
+  height: 100%;
+  padding: 2.25rem clamp(4rem, 12vw, 12rem) calc(#{$nav-height} + 2.75rem) clamp(2rem, 4vw, 4rem);
+  // Start About just beyond the first viewport, with a small edge gutter.
+  margin-inline-end: calc(#{section-edge()} - #{section-gap()});
+  display: grid;
+  grid-template-columns: minmax(280px, 34rem) minmax(240px, 22rem);
+  justify-content: start;
+  gap: 2rem;
+  align-items: center;
+  align-content: center;
+  position: relative;
+  box-sizing: border-box;
+  overflow: visible;
+  // One quiet wash — not competing RGB blobs in opposite corners.
+  background:
+    radial-gradient(
+      ellipse 55% 70% at 0% 100%,
+      color-mix(in srgb, $color-red 7%, transparent),
+      transparent 70%
+    ),
+    $color-white;
+}
+
+.copy {
+  max-width: 34rem;
+}
+
+.kicker {
+  color: $color-muted;
+  margin-bottom: 1rem;
+}
+
+.name {
+  font-size: clamp(3.6rem, 9vw, 7rem);
+  position: relative;
+  margin-bottom: 1rem;
+}
+
+.star {
+  position: absolute;
+  right: -0.2em;
+  top: -0.15em;
+}
+
+.title {
+  font-family: $font-display;
+  font-size: clamp(1.2rem, 2.2vw, 1.7rem);
+  margin-bottom: 1rem;
+  max-width: 22ch;
+}
+
+.invite {
+  max-width: 36ch;
+  color: $color-muted;
+  margin-bottom: 1.5rem;
+}
+
+.scrollHint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: $color-ink;
+}
+
+.arrow {
+  width: 5rem;
+  color: $color-red;
+}
+
+.artifacts {
+  position: relative;
+  height: clamp(22rem, 58vh, 32rem);
+  width: 100%;
+}
+
+.artifact {
+  position: absolute;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 12px rgba(23, 23, 23, 0.12));
+}
+
+.photostrip {
+  height: 90%;
+  width: auto;
+  top: 4%;
+  left: 10%;
+  transform: rotate(-9deg);
+}
+
+.keychain {
+  width: 58%;
+  height: auto;
+  top: 3%;
+  right: 2%;
+  transform: rotate(12deg);
+}
+
+.smiski {
+  width: 58%;
+  height: auto;
+  right: -2%;
+  bottom: 0;
+  transform: rotate(5deg);
+}
+
+@media (max-width: #{$desktop-bp - 1px}) {
+  .intro {
+    width: 100%;
+    min-width: 100%;
+    height: auto;
+    min-height: 100svh;
+    grid-template-columns: 1fr;
+    margin-inline-end: 0;
+    padding-left: clamp(1.25rem, 3vw, 2.5rem);
+    padding-right: clamp(1.25rem, 3vw, 2.5rem);
+  }
+
+  .artifacts {
+    height: 27rem;
+    width: min(100%, 22rem);
+    justify-self: center;
+  }
+
+  .star {
+    position: static;
+    display: inline-block;
+    margin-left: 0.25rem;
+    vertical-align: middle;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .artifact {
+    transition: transform $fast $ease;
+
+    &:hover {
+      transform: translateY(-6px) rotate(0deg);
+    }
+  }
+}

@@ -1,0 +1,47 @@
+@use "../../styles/variables" as *;
+@use "../../styles/sections" as *;
+
+.horizontal {
+  width: 100%;
+}
+
+.track {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 0;
+}
+
+.horizontal[data-mode="horizontal"] {
+  height: 100vh;
+  overflow: hidden;
+
+  .track {
+    flex-direction: row;
+    align-items: stretch;
+    height: 100%;
+    width: max-content;
+    will-change: transform;
+    column-gap: section-gap();
+    padding-inline: 0 section-edge();
+  }
+}
+
+@media (max-width: #{$desktop-bp - 1px}) {
+  .horizontal,
+  .horizontal[data-mode="horizontal"] {
+    height: auto;
+    overflow: visible;
+
+    .track {
+      flex-direction: column;
+      width: 100%;
+      height: auto;
+      transform: none !important;
+      row-gap: section-gap();
+      column-gap: 0;
+      padding-inline: 0;
+    }
+  }
+}

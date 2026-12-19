@@ -1,0 +1,25 @@
+// Colors
+$color-white: #ffffff;
+$color-ink: #171717;
+$color-red: #e04436;
+$color-blue: #4267c7;
+$color-green: #65a34c;
+$color-paper: #f7f7f4;
+$color-muted: #6b6b6b;
+
+// Typography
+$font-whimsy: "Whimsy Pops", cursive;
+$font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+$font-sans: "IBM Plex Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+$font-mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+
+// Layout
+$nav-height: 5.25rem;
+$page-pad: clamp(1.25rem, 3vw, 3rem);
+$section-min-width: min(100vw, 1100px);
+$desktop-bp: 900px;
+
+// Motion
+$ease: cubic-bezier(0.22, 1, 0.36, 1);
+$fast: 180ms;
+$med: 320ms;

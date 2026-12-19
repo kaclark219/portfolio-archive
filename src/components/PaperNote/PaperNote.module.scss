@@ -1,0 +1,22 @@
+@use "../../styles/variables" as *;
+
+.note {
+  --accent: #{$color-green};
+  background: $color-paper;
+  border: 1.5px solid $color-ink;
+  padding: 1rem 1.1rem;
+  max-width: 240px;
+  box-shadow: 4px 5px 0 color-mix(in srgb, var(--accent) 40%, transparent);
+  transform: rotate(var(--rot, 2deg));
+  font-size: 0.9rem;
+
+  &.red {
+    --accent: #{$color-red};
+  }
+  &.blue {
+    --accent: #{$color-blue};
+  }
+  &.green {
+    --accent: #{$color-green};
+  }
+}

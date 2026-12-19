@@ -1,0 +1,73 @@
+@use "../../styles/variables" as *;
+
+.game {
+  --media-accent: #{$color-green};
+  width: 260px;
+  max-width: 100%;
+  background: transparent;
+  border: 0;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  align-content: start;
+  text-decoration: none;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+  transition: transform $fast $ease;
+
+  &:hover,
+  &:focus-visible {
+    transform: translateY(-7px) rotate(-1deg);
+  }
+
+  &.red {
+    --media-accent: #{$color-red};
+  }
+  &.blue {
+    --media-accent: #{$color-blue};
+  }
+  &.green {
+    --media-accent: #{$color-green};
+  }
+}
+
+.info {
+  padding: 0.9rem 0.95rem 1.05rem;
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+
+  h3 {
+    font-size: 1.15rem;
+  }
+
+  p {
+    font-size: 0.86rem;
+    color: $color-muted;
+  }
+
+  ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    align-content: flex-start;
+    gap: 0.3rem;
+    padding: 0;
+    margin-top: 0.2rem;
+
+    li {
+      font-family: $font-mono;
+      font-size: 0.65rem;
+      border: 1px solid $color-ink;
+      padding: 0.12rem 0.4rem;
+    }
+  }
+}
+
+.role {
+  font-family: $font-mono !important;
+  font-size: 0.7rem !important;
+  color: $color-ink !important;
+  letter-spacing: 0.02em;
+}

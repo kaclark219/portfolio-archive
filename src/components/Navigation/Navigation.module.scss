@@ -1,0 +1,78 @@
+@use "../../styles/variables" as *;
+
+.nav {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 40;
+  padding: 0.75rem $page-pad 0.95rem;
+  background: color-mix(in srgb, $color-white 94%, transparent);
+  backdrop-filter: blur(6px);
+  border-top: 1.5px solid $color-ink;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.list {
+  list-style: none;
+  display: flex;
+  gap: 0.35rem 1rem;
+  overflow-x: auto;
+  padding: 0;
+  margin: 0;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  white-space: nowrap;
+  color: $color-muted;
+  transition: color $fast $ease;
+
+  &:hover,
+  &:focus-visible {
+    color: $color-ink;
+  }
+}
+
+.active {
+  color: $color-ink;
+
+  .label {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+    text-decoration-color: $color-red;
+  }
+}
+
+.label {
+  font-family: $font-sans;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.rail {
+  position: relative;
+  height: 3px;
+  margin: 0.15rem 0 0.35rem;
+  background: color-mix(in srgb, $color-ink 18%, transparent);
+}
+
+.railFill {
+  height: 100%;
+  background: $color-ink;
+}
+
+.indicator {
+  position: absolute;
+  top: 50%;
+  // Keep the star centered on the fill edge without drifting past the rail.
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}

@@ -1,0 +1,241 @@
+@use "../../styles/variables" as *;
+@use "../../styles/sections" as *;
+
+.section {
+  @include shelf-section;
+}
+
+.inner {
+  width: fit-content;
+  display: grid;
+  gap: 0;
+}
+
+.lede {
+  width: 64ch;
+  max-width: 100%;
+  color: $color-muted;
+  margin: 0 0 0.85rem;
+}
+
+.table {
+  display: flex;
+  align-items: flex-end;
+  gap: 2.5rem;
+  // Symmetric breathing room for the rotated photo stacks.
+  padding: 1.75rem 2rem 0.75rem;
+  width: fit-content;
+}
+
+.pile {
+  --accent: #{$color-green};
+  width: 240px;
+  flex: 0 0 240px;
+  display: grid;
+  gap: 0.7rem;
+  justify-items: center;
+
+  &.red {
+    --accent: #{$color-red};
+  }
+  &.blue {
+    --accent: #{$color-blue};
+  }
+  &.green {
+    --accent: #{$color-green};
+  }
+}
+
+.stack {
+  position: relative;
+  width: 220px;
+  height: 260px;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  // Preserve the complete rotated frames, including the active fan.
+  overflow: visible;
+}
+
+.shot {
+  position: absolute;
+  top: 0;
+  left: 50px;
+  display: block;
+  transform:
+    translate(var(--x), var(--y))
+    rotate(calc(var(--base-rot, 0deg) + var(--r)));
+  z-index: var(--z);
+  transition: transform $med $ease;
+}
+
+.prints {
+  display: block;
+  position: relative;
+  width: 220px;
+  height: 260px;
+  transform-origin: top left;
+}
+
+.pile:hover .shot,
+.stack:focus-visible .shot,
+.pileActive .shot {
+  transform:
+    translate(var(--x), calc(var(--y) - 4px))
+    rotate(var(--r));
+}
+
+.tape {
+  width: 100%;
+  border: 1.5px solid $color-ink;
+  background: color-mix(in srgb, var(--accent) 14%, $color-paper);
+  padding: 0;
+  display: grid;
+  gap: 0.2rem;
+  box-shadow: 3px 3px 0 color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+.tapeToggle {
+  display: grid;
+  gap: 0.2rem;
+  width: 100%;
+  padding: 0.55rem 0.65rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid $color-blue;
+    outline-offset: 3px;
+  }
+}
+
+.tapeTitle {
+  font-size: 1.05rem;
+  line-height: 1.1;
+}
+
+.caption {
+  margin-top: 0.25rem;
+  font-size: 0.78rem;
+  color: $color-muted;
+  line-height: 1.35;
+}
+
+.tape a {
+  margin: 0 0.65rem 0.55rem;
+  color: $color-blue;
+  font-size: 0.85rem;
+  font-weight: 500;
+  width: fit-content;
+}
+
+@media (max-width: #{$desktop-bp - 1px}) {
+  .section {
+    @include shelf-section-mobile;
+  }
+
+  .inner {
+    width: 100%;
+  }
+
+  .lede {
+    width: auto;
+  }
+
+  .table {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-inline: 1rem;
+    width: 100%;
+  }
+}
+
+// Keep all earlier row rules intact. Removing this mode restores that layout.
+@media (min-width: #{$desktop-bp}) {
+  .section[data-layout="scrapbook"] {
+    --print-scale: 0.9;
+
+    .table {
+      display: grid;
+      grid-template-rows: repeat(2, 220px);
+      grid-auto-flow: column;
+      grid-auto-columns: 440px;
+      gap: 0.35rem 3rem;
+      align-items: center;
+      padding: 1rem 4rem 1rem 1.5rem;
+    }
+
+    .pile {
+      width: 440px;
+      grid-template-columns: 198px minmax(0, 1fr);
+      align-items: center;
+      gap: 1.25rem;
+
+      &:nth-child(even) {
+        transform: translateX(2rem);
+      }
+    }
+
+    .stack {
+      width: calc(220px * var(--print-scale));
+      height: calc(260px * var(--print-scale));
+    }
+
+    .prints {
+      transform: scale(var(--print-scale));
+    }
+
+    .tape {
+      transform: rotate(-1deg);
+    }
+
+    .pile:nth-child(even) .tape {
+      transform: rotate(1deg);
+    }
+  }
+}
+
+@media (min-width: #{$desktop-bp}) and (max-height: 850px) {
+  .section[data-layout="scrapbook"] {
+    --print-scale: 0.68;
+
+    .table {
+      grid-template-rows: repeat(2, 170px);
+      grid-auto-columns: 400px;
+      row-gap: 0.25rem;
+    }
+
+    .pile {
+      width: 400px;
+      grid-template-columns: 150px minmax(0, 1fr);
+    }
+  }
+}
+
+@media (max-width: #{$desktop-bp - 1px}) {
+  .section[data-layout="scrapbook"] .table {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, 240px);
+    align-items: start;
+    gap: 2.5rem;
+    padding-inline: 0.75rem;
+  }
+}
+
+@media (min-width: 640px) and (max-width: #{$desktop-bp - 1px}) {
+  .section[data-layout="scrapbook"] .pile:nth-child(even) {
+    margin-top: 2.5rem;
+  }
+}
+
+.sticker {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(2px 4px 3px rgba(23, 23, 23, 0.14));
+}

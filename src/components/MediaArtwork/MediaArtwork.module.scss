@@ -1,0 +1,81 @@
+@use "../../styles/variables" as *;
+
+.media {
+  position: relative;
+  width: 100%;
+  isolation: isolate;
+  transform: rotate(var(--media-rotation, 0deg));
+  filter: drop-shadow(2px 5px 4px rgba(23, 23, 23, 0.16));
+}
+
+.shell {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+.art {
+  position: absolute;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: var(--media-accent, #{$color-blue});
+  color: $color-white;
+  font-family: $font-mono;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-align: center;
+
+  > span {
+    padding: 0.4rem;
+  }
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+}
+
+// Cutout bounds measured in the supplied PNGs, with a small bleed under the rim.
+.cd .art {
+  inset: 3.5% 6.8% 3.5% 11.8%;
+  border-radius: 50%;
+}
+
+.ds .art {
+  inset: 2.8% 3.5% 4.3% 15.5%;
+}
+
+.gameboy .art {
+  inset: 26% 13% 32.5%;
+  border-radius: 7%;
+}
+
+.gba .art {
+  inset: 23% 12.7% 11.5% 13.3%;
+  border-radius: 4%;
+  background: $color-paper;
+
+}
+
+.cassette .art {
+  inset: 7% 5% 26.5% 6%;
+  clip-path: polygon(6% 0, 94% 0, 100% 12%, 100% 100%, 0 100%, 0 12%);
+  align-items: start;
+  padding-top: 6%;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0 14%,
+    rgba(255, 255, 255, 0.3) 14% 15%
+  ), var(--media-accent, #{$color-red});
+
+  &:has(img) {
+    padding: 0;
+  }
+}

@@ -1,0 +1,43 @@
+@use "./variables" as *;
+
+// Inter-section gap on the horizontal track (~15% of the viewport).
+$section-gap: 15vw;
+$section-edge: clamp(1.25rem, 3vw, 2.5rem);
+
+@mixin shelf-section {
+  --accent-red: #{$color-red};
+  --accent-blue: #{$color-blue};
+  --accent-green: #{$color-green};
+  flex: 0 0 auto;
+  width: fit-content;
+  max-width: none;
+  min-width: 0;
+  min-height: 100%;
+  height: 100%;
+  // No horizontal padding — track column-gap is the only inter-section space.
+  padding: 2.25rem 0 calc(#{$nav-height} + 2.75rem);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  // Rotated artwork can extend into the space between sections.
+  overflow: visible;
+}
+
+@mixin shelf-section-mobile {
+  width: 100%;
+  min-width: 100%;
+  height: auto;
+  justify-content: flex-start;
+  padding-left: $section-edge;
+  padding-right: $section-edge;
+}
+
+@function section-gap() {
+  @return $section-gap;
+}
+
+@function section-edge() {
+  @return $section-edge;
+}

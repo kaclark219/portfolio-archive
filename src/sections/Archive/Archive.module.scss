@@ -1,0 +1,86 @@
+@use "../../styles/variables" as *;
+@use "../../styles/sections" as *;
+
+.section {
+  @include shelf-section;
+}
+
+.inner {
+  width: fit-content;
+}
+
+.lede {
+  width: 64ch;
+  max-width: 100%;
+  color: $color-muted;
+  margin: 0 0 1.5rem;
+}
+
+.timeline {
+  list-style: none;
+  display: flex;
+  align-items: stretch;
+  gap: 1rem;
+  margin: 0;
+  width: fit-content;
+  // Reserve space on every edge for hover tilt, focus rings, and shadows.
+  padding: 1rem;
+}
+
+.entry {
+  flex: 0 0 230px;
+  width: 230px;
+  display: flex;
+
+  > * {
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 100%;
+  }
+}
+
+@media (max-width: #{$desktop-bp - 1px}) {
+  .section {
+    @include shelf-section-mobile;
+  }
+
+  .inner {
+    width: 100%;
+  }
+
+  .lede {
+    width: auto;
+  }
+
+  .timeline {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    gap: 1rem;
+  }
+
+  .entry {
+    flex: 0 0 auto;
+    width: min(100%, 280px);
+  }
+}
+
+// Fixed offsets keep the shelf casually staggered without jumping on rerender.
+@media (min-width: #{$desktop-bp}) {
+  .timeline {
+    align-items: flex-start;
+
+    .entry {
+      &:nth-child(7n + 2) { margin-top: 1.75rem; }
+      &:nth-child(7n + 3) { margin-top: 0.625rem; }
+      &:nth-child(7n + 4) { margin-top: 2.625rem; }
+      &:nth-child(7n + 5) { margin-top: 1.125rem; }
+      &:nth-child(7n + 6) { margin-top: 0.375rem; }
+      &:nth-child(7n + 7) { margin-top: 2.125rem; }
+    }
+  }
+
+  .entry > * {
+    min-height: 0;
+  }
+}

@@ -1,0 +1,50 @@
+@use "../../styles/variables" as *;
+@use "../../styles/sections" as *;
+
+.section {
+  @include shelf-section;
+}
+
+.inner {
+  width: fit-content;
+}
+
+.lede {
+  width: 64ch;
+  max-width: 100%;
+  color: $color-muted;
+  margin: 0 0 1.5rem;
+}
+
+.shelf {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.25rem;
+  width: fit-content;
+  // Reserve space on every edge for hover tilt, focus rings, and shadows.
+  padding: 1rem;
+}
+
+@media (max-width: #{$desktop-bp - 1px}) {
+  .section {
+    @include shelf-section-mobile;
+  }
+
+  .inner {
+    width: 100%;
+  }
+
+  .lede {
+    width: auto;
+  }
+
+  .shelf {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+
+    > * {
+      width: min(100%, 320px);
+    }
+  }
+}
