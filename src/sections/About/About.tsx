@@ -1,5 +1,7 @@
 import SectionHeading from "@/components/SectionHeading/SectionHeading";
-import PaperNote from "@/components/PaperNote/PaperNote";
+import cd from "@/assets/images/about/djocd.png";
+import card from "@/assets/images/about/driflooncard.png";
+import plush from "@/assets/images/about/tigerplush.png";
 import Star from "@/components/Star/Star";
 import { profile } from "@/data/profile";
 import styles from "./About.module.scss";
@@ -61,21 +63,9 @@ function About() {
       </div>
 
       <div className={styles.collage} aria-hidden="true">
-        <div className={`${styles.piece} ${styles.vinyl}`}>
-          <span />
-        </div>
-        <div className={`${styles.piece} ${styles.card}`}>
-          <Star size={18} color="#E04436" />
-          <span>collecting</span>
-        </div>
-        <PaperNote rotation={-5} accent="red">
-          <p className="whimsy">inventory</p>
-          <p>CDs · cards · consoles · collage scraps</p>
-        </PaperNote>
-        <div className={`${styles.piece} ${styles.polaroid}`}>
-          <div />
-          <span className="whimsy">me + machines</span>
-        </div>
+        <img className={styles.cd} src={cd} alt="" draggable={false} />
+        <img className={styles.plush} src={plush} alt="" draggable={false} />
+        <img className={styles.card} src={card} alt="" draggable={false} />
       </div>
     </section>
   );

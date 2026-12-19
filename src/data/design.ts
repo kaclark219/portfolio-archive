@@ -46,7 +46,7 @@ export const designPieces: DesignPiece[] = [
   {
     id: "wichacks-2027",
     title: "WiCHacks 2027 Website, Swag & Promotional Material",
-    year: "2027",
+    year: "Aug.-Dec. 2026",
     yearSort: 2027,
     caption: "Website design, illustrations/vector designs for swag, & promotional materials for WiCHacks 2027.",
     tools: [],
